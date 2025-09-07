@@ -163,7 +163,7 @@ Let $\F  : \P_{2}(\T ^{d}) \to \R$ be such that
   \sup _{\mu \in \P_{2} (\T ^{d})}\max _{1 \le j \le 4}\| \D ^{j}\F [\mu ] \|_{L^{\infty}(\T ^{jd})} < \infty.
 \end{equation}
 \begin{exampleblock}{Theorem.}
-Under good assumtions on $b^{N}$ and $W^{N}$,
+Under good assumptions on $b^{N}$ and $W^{N}$,
 \[
   |\E \F [\rho ^{N}_{t}] - \E \F [m^{N}_{t}]| \lesssim  N^{-1-\frac{2}{2+d}} \log N.
 \]
@@ -172,6 +172,8 @@ Under good assumtions on $b^{N}$ and $W^{N}$,
 \vspace{\baselineskip}
 In the PDE case we only have $\ds |\E \F [\rho ^{N}_{t}] - \E \F [u_{t}]| \lesssim N^{-1} $.
 \end{frame}
+
+
 
 \begin{frame}{What is a solution to the regularized equation ?}
 Consider the equation
@@ -226,6 +228,207 @@ We construct a sequence of Galerkin approximations $(u^{R})$ and we show
  $(u^{R})$ converges weakly to $u$ in $L^{2}([0, T] \times \Omega, H^{1}(\T^{d}))$, and that
 $u \in L^{2}([0, T],H^{1}(\T^{d}))\cap C([0, T], L^{2}(\T^{d}))$.
 \end{frame}
+
+\begin{frame}{Weak error estimation}
+Recall that we want to show that 
+\[
+  |\E \F [\rho ^{N}_{t}] - \E \F [m^{N}_{t}]| \lesssim  N^{-\alpha},
+\]
+for 
+\[
+ \rho_{t}^{N} := \frac{1}{N}\sum_{i=1}^{N} \delta_{X_{t}^{i}}
+\]
+and
+\[
+\diff m_{t}^{N} = \frac{1}{2}\Delta m_{t}^{N}\diff t + \frac{1}{\sqrt{N}} \nabla \cdot \Bigl[b^{N}(\rho_{t}^{N}) \cdot \diff W^{N}_{t}\Bigr].
+\]
+
+\vspace{\baselineskip}
+\begin{center}
+{\color{steal} We will develop $\F [\rho ^{N}_{t}]$ and $ \F [m^{N}_{t}]$ using Itô's formula.}
+\end{center}
+\end{frame}
+
+
+\begin{frame}{Assumptions on $\rho ^{N}$ and $W ^{N}$.}
+\begin{block}{Assumption on the noise.}
+\label{h:colourednoise}
+\[
+ W^{N}_{t}(x) := \sum_{k \in \Z ^{d}} \theta ^{N}_{k}e_{k}(x)B^{k}_{t}, \quad \text{with} \quad  \theta ^{N}_{k} = \hat\eta^{\frac{1}{2}} \Bigl (\frac{k}{L_{N}}\Bigr ),
+\]
+for some $\hat \eta \in C^{\infty }_{c}(\R ^{d}, \R_{+})$.
+\end{block}
+\begin{block}{Assumption on $b$.}
+ $b^{N} \in C^{1}(\R , \R )$ is such that  $b^{N}(0) = 0$,  and for $x \in \R _{+}$
+\[
+ 0 \le  (b^{N})'(x) \lesssim \min  \Bigl (\frac{1}{ \sqrt{x} }, \frac{1}{ \sqrt{\delta_{N}}}\Bigr ), \quad \text{and}\quad  |b^{N}(x)^{2} - x| \lesssim \delta _{N}.
+\]
+\end{block}
+The \emph{stochastic parabolicity} becomes $\ds \| \theta ^{N}_{k} \|_{l^{2}(\Z ^{d})} ^{2} \lesssim N \delta_{N}$.
+\end{frame}
+
+
+\begin{frame}{An Itô's formula for the particle system}
+\begin{exampleblock}{Theorem.}
+Assume that $\F : \P _{2}(\T ^{d}) \to \R $ satisfies
+\begin{equation}
+\label{eq:F_second_order}
+  \sup _{\mu \in \P _{2}(\T ^{d})} \max _{0 \le k \le 2}\Bigl \| \frac{\delta^{k} \F }{\delta \mu ^{k}}[\mu ] \Bigr  \|_{W^{2, \infty }(\T ^{kd})} < \infty. 
+\end{equation}
+Then,
+\begin{align*}
+   \F [\rho ^{N}_{t}] = \F [\rho ^{N}_{0}] &+ \frac{1}{2}\int_{0}^{t}\int_{\T ^{d}} \tr(\nabla \D \F [\rho^{N}_{s}])(x) \diff \rho ^{N}_{s}(x)\diff s 
+\\&+ \frac{1}{2N}\int_{0}^{t}\int_{\T ^{d}} \tr(\D ^{2}\F [\rho^{N}_{s}])(x,x)  \diff \rho ^{N}_{s}(x)\diff s + M^{N}_{t},
+\end{align*}
+where $M^{N}$ is a martingale.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{An Itô's formula for the regularized equation}
+\begin{exampleblock}{Theorem.}
+As before assume that $\F : \P _{2}(\T ^{d}) \to \R $ satisfies \eqref{eq:F_second_order}.
+Then,
+\begin{align*}
+\F [m^{N}_{t}] 
+ = \F [m^{N}_{0}] &+ \frac{1}{2}\int_{0}^{t}\int_{\T ^{d}}\tr(\nabla \D \F [m^{N}_{s}])(x) \diff m ^{N}_{s}(x)\diff t +  \tilde M^{N}_{t}
+\\& +  \frac{1}{2N}\int_{0}^{t}\sum_{k \in \Z ^{d}} |\theta ^{N}_{k}|^{2}\int_{\T ^{d}\times \T ^{d}} \tr(\D ^{2}\F [m^{N}_{s}])(x,y) 
+\\ &\quad \quad \times e_{k}(x)e_{k}(y)b(m^{N}_{s}(x))b(m^{N}_{s}(y))\diff x \diff y \diff s,
+\end{align*}
+where $\tilde  M^{N}$ is a martingale.
+\end{exampleblock}
+\vspace{\baselineskip}
+\begin{center}
+{\color{sbordeaux} The term of order $1$ is the same !}
+\end{center}
+\end{frame}
+
+\begin{frame}{A transformation that removes the common term}
+Let  $g_{t} : \T ^{d} \to \R $ be the standard Gaussian density and define
+\[
+  \P _{t}\F [\mu ] := \F [\mu * g_{t} ].
+\]
+We see that 
+\[
+\label{eq:diff_kol}
+  \frac{\diff }{\diff t} \P _{t}\F [\mu ] = \frac{1}{2}\int_{\T ^{d}}\tr(\nabla \D \F [\mu ])(x)\diff \mu (x).
+\]
+
+\vspace{\baselineskip}
+\begin{center}
+{\color{steal} This is exactly the common term we are interested to remove.}
+\end{center}
+\end{frame}
+
+\begin{frame}{A transformation that removes the common term}
+Fix $t \in [0, T]$. We study
+\[
+  \ds s \mapsto  \P _{t-s}\F [\rho ^{N} _{s}] = \F [\rho ^{N} _{s} * g_{t-s}].
+  \]
+  By our Itô's formula for the particle system,
+\[
+    \E \F [\rho ^{N}_{t}] 
+ =\E \P _{t}\F [\rho ^{N}_{0}]
++ \frac{1}{2N}\int_{0}^{t}\E \V_{\P _{t-s}\F }[\rho ^{N}_{s}]\diff s,
+\]
+where 
+\[
+  \V _{\F }[\mu ] := \int_{\T ^{d}} \tr(\D ^{2}\F [\mu ])(x,x)  \diff \mu (x)
+\]
+comes from the Itô correction term for the particle system.
+\end{frame}
+
+\begin{frame}{A transformation that removes the common term}
+Similarly,
+\begin{equation*}
+\label{eq:ito_cancel_dk}
+\E \F [m^{N}_{t}] 
+ = \E \P _{t}\F [m^{N}_{0}]  
++  \frac{1}{2N}\int_{0}^{t}\E \W _{\P _{t-s}\F }[m ^{N}_{s}] \diff s,
+\end{equation*}
+where $\W _{\F }[\mu ]$ correspond to the Itô correction term for the regularized equation.
+
+
+\vspace{\baselineskip}
+By taking the difference, we get
+\begin{align*}
+\label{eq:first_expansion}
+  \E \F [\rho ^{N}_{t}] - \E \F [m^{N}_{t}]&=  \E \P _{t}\F [\rho ^{N}_{0}] - \E \P _{t}\F [m^{N}_{0}]\\&+ \frac{1}{2N}\E \int_{0}^{t} \V_{\P _{t-s}\F }[\rho ^{N}_{s}] - \W_{\P _{t-s}\F }[m^{N}_{s}]\diff s.
+\end{align*}
+\end{frame}
+
+\begin{frame}{Comparing the Itô terms}
+\begin{exampleblock}{Lemma.}
+For any $\mu \in \P_{2} (\T ^{d})$,
+\begin{equation*}
+\label{eq:diff_vw}
+  |\W_{\F } [\mu ] - \V _{\F }[\mu ]|  \lesssim  \| \D ^{2}\F [\mu ] \|_{W^{2, \infty }(\T ^{d})} \Bigl [ \delta _{N} + L_{N}^{-2}\int_{\T ^{d}}\frac{|\nabla \mu |^{2}}{\mu }\Bigr ].
+\end{equation*}
+\end{exampleblock}
+
+\vspace{\baselineskip}
+The proof of this result is rather delicate. 
+
+\vspace{\baselineskip}
+We see appearing the \emph{Fisher information}, which comes from $\| b^{N}(\mu ) \|_{W^{1, 2}(\T ^{d})}$ with $(b^{N})'(x) \lesssim \frac{1}{\sqrt{x} }$.
+\end{frame}
+
+\begin{frame}{What do we have to bound ?}
+
+Combining everything we have, we obtain 
+\begin{align*}
+  |\E \F [\rho ^{N}_{t}] &- \E \F [m^{N}_{t}]| \lesssim 
+ |\E \P _{t}\F [\rho ^{N}_{0}] - \E \P _{t}\F [m^{N}_{0}] |
+\\&\quad + \frac{1}{2N}\int_{0}^{t} |\E \V_{\P _{t-s}\F }[\rho ^{N}_{s}] - \E \V_{\P _{t-s}\F }[m^{N}_{s}]| \diff s 
+\\&\quad + \frac{T \delta _{N}}{2N}\sup _{u \in \P (\T ^{d})}\| \D ^{2}\F [\mu] \|_{W^{2, \infty }(\T ^{d})} 
+\\&\quad + \frac{1}{N}\sup _{u \in \P (\T ^{d})}\| \D ^{2}\F [\mu] \|_{W^{2, \infty }(\T ^{d})}  L_{N}^{-2}\int_{0}^{T}\int_{\T ^{d}}\frac{|\nabla m^{N}_{s} |^{2}}{m^{N}_{s} }\diff s.
+\end{align*}
+
+\vspace{\baselineskip}
+\begin{center}
+{\color{steal} How to control each one of these terms ?}
+\end{center}
+\end{frame}
+
+\begin{frame}{Main theorem}
+Finally, we arrive at
+\begin{align*}
+ |\E \F [\rho ^{N}_{t}] - \E \F [m^{N}_{t}]|
+\lesssim \sup _{\mu \in \P_{2} (\T ^{d})}&\max _{1 \le j \le 4}\| \D ^{j}\F [\mu ] \|_{L^{\infty}(\T ^{jd})} \times 
+\\&\Bigl ( \varepsilon + \frac{\delta _{N}}{N} + \frac{1}{N^{2}} + \frac{1}{N L_{N}^{2}}\log \Bigl (\frac{1}{\varepsilon }\Bigr ) \Bigr ).
+\end{align*}
+
+Optimizing on all the parameters while respecting the stochastic parabolicity condition, we deduce
+\begin{exampleblock}{Main Theorem.}
+Let $\F $ be such that $\ds \sup _{\mu \in \P_{2} (\T ^{d})}\max _{1 \le j \le 4}\| \D ^{j}\F [\mu ] \|_{L^{\infty}(\T ^{jd})} < \infty $.
+\[
+ \text{Then}\quad  |\E \F [\rho ^{N}_{t}] - \E \F [m^{N}_{t}]| \lesssim N ^{-1 - \frac{2}{d+2}} \log N.
+\]
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Regularizing the test function.}
+We want to reduce the required regularity for $\F$. We apply the main theorem to $\F ^{M} \to \F $.
+\begin{corollary}
+\label{cor:order_mn}
+Assume that
+\begin{equation}
+\label{eq:approx_reg}
+  \max _{1 \le j \le 4} \sup _{\mu \in \P_{2}(\T ^{d})} \Big \| \frac{\delta ^{j}\F ^{M}}{\delta \mu ^{j}}[\mu ] \Big \|_{W^{4, \infty }(\T ^{jd})} \lesssim M^{\alpha}
+\end{equation}
+and
+\begin{equation}
+\label{eq:approx_good}
+  \sup _{\mu \in \P _{2}(\T ^{d})} | \F [\mu ] - \F ^{M}[\mu ]| \lesssim \frac{1}{M^{\beta}}.
+\end{equation}
+Then for an appropriate choice of $M_{N}$, we have 
+  \[
+\label{eq:no_M}
+  |\E \F [\rho ^{N}_{t}]-\E \F ^{M_{N}}[m^{N}_{t}]| 
+\lesssim  N^{-\frac{\beta }{\alpha +\beta }\bigl ( 1 + \frac{2}{d+2}\bigr )} \log N.
+\]
+\end{corollary}
+\end{frame}
+
 
 \begin{frame}[allowframebreaks]{Bibliography}
 \nocite{KLR19}
