@@ -429,9 +429,58 @@ Then for an appropriate choice of $M_{N}$, we have
 \end{corollary}
 \end{frame}
 
+\begin{frame}{Regularizing $\F $ by using Gaussian convolutions}
+Define $\ds  \F ^{M}[\mu ] := \F [\mu  * g_{t_{M}}]$ with $\ds t_{M} = \frac{1}{M^{2}}$.
+
+\vspace{\baselineskip}
+We compute directly
+\begin{align*}
+ \F [&\mu * g_{t}] - \F [\mu ] 
+\\&= \int_{0}^{1}\int_{\T ^{d}}\frac{\delta \F }{\delta  \mu }[(1-\theta)\mu + \theta (\mu * g_{t})](x) \diff [\mu *  g_{t} - \mu ](x)\diff \theta 
+\\&= \frac{1}{2}\int_{0}^{1}\int_{0}^{t}\int_{\T ^{d}}\frac{\delta  \F }{\delta  \mu }[(1-\theta)\mu + \theta (\mu * g_{t})](x) \Delta (\mu  *  g_{r})(x)\diff x\diff r\diff \theta.
+\end{align*}
+
+\vspace{\baselineskip}
+Therefore, $\ds \sup _{\mu \in \P ^{2}(\T ^{d})}| \F ^{M}[\mu ] - \F [\mu ]| \lesssim \frac{1}{M^{2}}$, which proves \eqref{eq:approx_good}.
+\end{frame}
+
+\begin{frame}{Regularizing $\F $ by using Gaussian convolutions}
+The $k$-th derivative of $\F ^{M}$ can be computed explicitely :
+\[
+  \frac{\delta ^{k} \F ^{M}}{\delta \mu ^{k}}[\mu ] = \frac{\delta ^{k}\F }{\delta \mu ^{k}}[\mu  * g_{t_{M}} ]*_{\T ^{kd}} g_{t_{M}}^{\otimes k}.
+\]
+Applying the convolution inequality  \cite[Theorem 2.2]{KS22}, and using the scaling of $g_{t_{M}} = g_{1}(M \cdot )$, we find
+\[
+  \sup _{\mu \in \P _{2}(\T ^{d})}\Big \|   \frac{\delta ^{k} \F ^{M}}{\delta \mu ^{k}}[\mu ] \Big \|_{W^{4, \infty }(\T ^{kd})} \lesssim \sup _{\mu \in \P _{2}(\T ^{d})}\Big \|   \frac{\delta ^{k} \F}{\delta \mu ^{k}}[\mu ] \Big \|_{\C ^{4 - \alpha }(\T ^{kd})} M^{\alpha  },
+\]
+which proves \eqref{eq:approx_reg}.
+\end{frame}
+
+\begin{frame}{Conclusion}
+Using the previous bounds we obtain
+
+\begin{corollary}
+Let $\F : \P _{2}(\T^{d}) \to  \R $ and let $\gamma \in [0, 2]$. Suppose that $\F $ verifies
+\begin{equation}
+\label{eq:2m_gamma_deriv}
+\sup _{\mu \in \P _{2}(\T ^{d})} \max _{1 \le k \le 4}\Big \|   \frac{\delta ^{k} \F}{\delta \mu ^{k}}[\mu ] \Big \|_{\C ^{4 - \gamma}(\T ^{kd})} < \infty.
+\end{equation}
+Then for a suitable choice of $M_{N}$ it holds 
+\begin{equation}
+\label{eq:new_order}
+  |\E \F [\rho ^{N}_{t}]-\E \F ^{M_{N}}[m^{N}_{t}]| 
+\lesssim  N^{-\frac{2}{\gamma +2}\bigl ( 1 + \frac{2}{d+2}\bigr )} \log N.
+\end{equation}
+In particular, the order of convergence in \eqref{eq:new_order} is higher than $1$ if
+\[
+  \ds \gamma < \frac{4}{d+2}.
+  \]
+\end{corollary}
+
+\end{frame}
 
 \begin{frame}[allowframebreaks]{Bibliography}
-\nocite{KLR19}
+\nocite{KLR19, CD22, Dea96, Kaw94}
 \printbibliography
 \end{frame}
 
