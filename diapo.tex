@@ -1,0 +1,235 @@
+\documentclass[aspectratio=43]{beamer}
+
+\RequirePackage{changepage}
+\RequirePackage{layout}
+\usepackage{style/beamercolorthemesamuel}
+\usepackage{style/beamerfontthemesamuel}
+\usepackage{style/beamerinnerthemesamuel}
+\usepackage{style/beamerouterthemesamuel}
+%\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[]
+
+\usepackage{silence}
+\WarningFilter{latexfont}{Font shape}
+\WarningFilter{latexfont}{Some font}
+\usepackage[style=phys, maxcitenames=3]{biblatex}
+\usepackage{amsfonts, amsmath}  
+\usepackage{pgfplots}          
+\usepackage{dsfont}
+\usepackage{csquotes}
+\usepackage[english]{babel}   
+\usepackage{hyperref}        
+\usepackage{subfigure}      
+\usepackage{subcaption}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage{graphicx}      
+\usepackage{layout, printlen}
+\pgfplotsset{compat=1.18} 
+
+
+
+\newcommand{\diff}{\,\mathrm{d}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand\E{\hskip.15ex\mathsf{E}\hskip.10ex}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\FF}{\mathbb{F}}
+\renewcommand{\Re}{\mathrm{Re}}
+\renewcommand{\Im}{\mathrm{Im}}
+%\renewcommand\Pr{\mathsf{P}}
+\renewcommand\P{\mathcal{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\nn}{\nonumber}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\1}{\mathbbm{1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Law}{\mathrm{Law}}
+\DeclareMathOperator{\vect}{\mathrm{span}}
+
+
+
+
+\setlength{\abovedisplayshortskip}{-10pt}
+\setlength{\belowdisplayshortskip}{0pt}
+
+\title{Regularization of the Dean--Kawasaki equation}
+\author{Samuel Gallay}
+\date{September 2025}
+
+\addbibresource{biblio.bib}
+
+\begin{document}
+\maketitle
+
+%\vspace{\baselineskip}
+%{\color{steal} \\One can model multiple particles with a single wave function.}
+\begin{frame}{Systems of free particles on the torus}
+$N \in \N $ non-interacting Brownian particles $(X^{i})_{1 \le i \le N}$ on the torus $\T ^{d}$
+
+\vspace{\baselineskip}
+The empirical measure $\ds \rho_{t}^{N} := \frac{1}{N}\sum_{i=1}^{N} \delta_{X_{t}^{i}}$ for $t \in [0, T]$.
+
+\vspace{\baselineskip}
+When $N \to \infty $, the empirical measure converges to the solution of
+\[
+  \frac{\partial u}{\partial t} = \frac{1}{2}\Delta u, \quad \quad t \in [0, T].
+\]
+
+\vspace{\baselineskip}
+\begin{center}
+{\color{steal} We want a better approximation.}
+\end{center}
+\end{frame}
+
+\begin{frame}{The Dean--Kawasaki equation}
+Kawasaki (1994) and Dean (1996) showed formally that the empirical measure satisfies
+\begin{equation}
+\label{eq:dk}
+\diff \rho_{t}^{N} = \frac{1}{2}\Delta \rho_{t}^{N}\diff t + \frac{1}{\sqrt{N} } \nabla \cdot (\sqrt{\rho_{t}^{N}} \cdot \xi),
+\end{equation}
+where $\xi $ is a space-time white noise on the torus.
+
+\vspace{\baselineskip}
+This is a \emph{Stochastic Partial Differential Equation}.
+
+\vspace{\baselineskip}
+It has one term more than the previous PDE :
+\begin{center}
+{\color{steal} Can we solve this equation ?}
+\end{center}
+\end{frame}
+
+
+\begin{frame}{Ill-posedness vs triviality}
+In 2019, Konarovski, Lehman, and von Renesse proved 
+\begin{exampleblock}{Theorem.}
+The equation
+\[\diff u_{t} = \frac{1}{2}\Delta u_{t}\diff t + \frac{1}{\sqrt{\alpha } } \nabla \cdot (\sqrt{u_{t}} \cdot \xi)
+\]
+has solutions if and only if $\alpha \in \N$, and then the solutions are of the form
+\[
+  u_{t} = \frac{1}{N}\sum_{i=1}^{N} \delta_{X_{t}^{i}},
+\]
+for $(X^{i})$ a family of independent Brownian motions.
+\end{exampleblock}
+
+\begin{center}
+{\color{sbordeaux}This makes the DK equation very difficult to simulate !}
+\end{center}
+\end{frame}
+
+\begin{frame}{Reference works.}
+The strategy presented here was developed in:
+
+\vspace{\baselineskip}
+\fullcite{DKP24}
+
+\vspace{\baselineskip}
+\fullcite{DJP25}
+\end{frame}
+
+\begin{frame}{Approximations of the (DK) equation}
+We consider the \emph{regularized Dean--Kawasaki equation} :
+\begin{equation}
+\label{eq:approx-dk}
+\diff m_{t}^{N} = \frac{1}{2}\Delta m_{t}^{N}\diff t + \frac{1}{\sqrt{N}} \nabla \cdot \Bigl[b^{N}(\rho_{t}^{N}) \cdot \diff W^{N}_{t}\Bigr],
+\end{equation}
+where $b^{N}$ approximate the square root an $W^{N}$ approximate a white noise as $N \to \infty $.
+
+\vspace{\baselineskip}
+\begin{center}
+{\color{steal} Is this equation well-posed ? }
+\end{center}
+
+\begin{center}
+{\color{steal} Is the solution a good approximation ?}
+\end{center}
+\end{frame}
+
+
+\begin{frame}{Weak error estimation}
+Let $\F  : \P_{2}(\T ^{d}) \to \R$ be such that
+\begin{equation}
+\label{eq:reg_F}
+  \sup _{\mu \in \P_{2} (\T ^{d})}\max _{1 \le j \le 4}\| \D ^{j}\F [\mu ] \|_{L^{\infty}(\T ^{jd})} < \infty.
+\end{equation}
+\begin{exampleblock}{Theorem.}
+Under good assumtions on $b^{N}$ and $W^{N}$,
+\[
+  |\E \F [\rho ^{N}_{t}] - \E \F [m^{N}_{t}]| \lesssim  N^{-1-\frac{2}{2+d}} \log N.
+\]
+\end{exampleblock}
+
+\vspace{\baselineskip}
+In the PDE case we only have $\ds |\E \F [\rho ^{N}_{t}] - \E \F [u_{t}]| \lesssim N^{-1} $.
+\end{frame}
+
+\begin{frame}{What is a solution to the regularized equation ?}
+Consider the equation
+\begin{equation}
+\label{eq:wp}
+\diff u_{t} = \frac{1}{2}\Delta u_{t}\diff t + \nabla \cdot (b(u_{t})\diff W_{t}), \quad u_{0} \in L^{2}(\T^{d}),
+\end{equation}
+with $\ds W_{t}(x) = \sum_{k \in \Z ^{d}} \phi _{k}(x)B_{t}$ and $b$ smooth.
+\begin{block}{Definition.}
+We say that $u \in L^{2}([0, T],H^{1}(\T^{d}))\cap C([0, T], L^{2}(\T^{d}))$ is a solution if for any $\psi \in H^{1}(\T ^{d})$.
+\begin{align*}
+   \langle u_{t}, \psi \rangle &= \langle u_{0}, \psi \rangle - \int_{0}^{t} \frac{1}{2}\langle \nabla u_{s}, \nabla \psi \rangle \diff s 
+\\&- \sum_{k \in \Z^{d}}\int_{0}^{t} \langle b(u_{s}) \phi_{k}(x) , \nabla \psi \rangle \cdot \diff B_{t}^{k}.
+\end{align*}
+\end{block}
+\end{frame}
+
+\begin{frame}{Assumptions for well-posedness}
+\begin{block}{Hypothesis on the noise $W$.} 
+Assume
+$\ds C^{W}_{1} := \sum_{k \in \Z^{d}} \| \phi_{k} \|_{\infty }^{2} < \infty$ 
+and
+$\ds C_{2}^{W} := \sum_{k \in \Z^{d}}\| \nabla \phi_{k} \|_{\infty }^{2} < \infty$.
+\end{block}
+\begin{block}{Hypothesis on $b$.}
+\label{h:sqrt}
+We assume that $b \in C^{1}(\R, \R)$ with $b(0) = 0$, and $b(x) \ge 0$ for all $x \ge 0$, and that $\| b' \|_{\infty } \le  L$.
+\end{block}
+\begin{block}{Stochastic parabolicity condition.}
+The constants above must satisfy $C^{1}_{W}L^{2}< 1$.
+\end{block}
+\begin{exampleblock}{Theorem (well-posedness).}
+Under the conditions above, the Dean-Kawasaki equation has a unique solution.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{General strategy for well-posedness}
+\textbf{Step 1.}
+Using the Gelfand triple $L^{2}(\T^{d}) \subseteq H^{-1}(\T^{d}) \subseteq H^{-2}(\T^{d})$
+ we show that there is a unique solution $u$ in
+\[
+  L^{2}([0, T],L^{2}(\T^{d}))\cap C([0, T], H^{-1}(\T^{d})).
+\]
+
+\textbf{Step 2.}
+We construct a sequence of Galerkin approximations $(u^{R})$ and we show
+\[
+  \E \Bigl [\| u^{R}_{t} \|^{2}_{L^{2}(\T ^{d})}\Bigr ] + \lambda \int_{0}^{t} \E \Bigl [\| \nabla u^{R}_{s} \|^{2}_{L^{2}(\T ^{d})}\Bigr ] \diff s \le C.
+\]
+
+\textbf{Step 3.}
+ $(u^{R})$ converges weakly to $u$ in $L^{2}([0, T] \times \Omega, H^{1}(\T^{d}))$, and that
+$u \in L^{2}([0, T],H^{1}(\T^{d}))\cap C([0, T], L^{2}(\T^{d}))$.
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Bibliography}
+\nocite{KLR19}
+\printbibliography
+\end{frame}
+
+\end{document}
